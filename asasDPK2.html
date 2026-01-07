@@ -1,0 +1,109 @@
+<html>
+<head>
+<title>Pesan Gojek</title>
+</head>
+<body>
+<script>
+	
+	let totalPotongan = 0;
+	let totalPendapatanAkhir = 0;
+	let tarifKm = 5000;
+	let totalCuaca = 0;
+	let rataRata = 0;
+	
+	let dataOrder = [];
+	
+	
+	
+	let jumlahOrder = parseFloat(prompt("Masukkan Jumlah Orderan:"));
+	
+	for (let i = 1; i <= jumlahOrder; i++){
+		
+		let nama = prompt("Masukkan Nama Anda:");
+		let jarakTempuh = parseFloat(prompt("Masukkan Jarak Yang Akan Ditempuh:"));
+		let sesiPemesanan = prompt("Masukkan Sesi Pemesanan (Pagi/ Siang/ Malam):")
+		let cuaca = prompt("Masukkan Kondisi Cuaca (Cerah/ Hujan/ Banjir):");
+		let biayaCuaca = 0;
+		let potongan = 0;
+		let tarifDasar = 0;
+		let bonus = 0;
+		
+		
+		if(sesiPemesanan == "Pagi" || sesiPemesanan == "Malam"){
+				if (jarakTempuh > 10){
+				potongan = 
+				( 5 * tarifKm * 0.15) + ((jarakTempuh - 10) * tarifKm * 0.20);
+				}
+			
+			else if (jarakTempuh > 5){
+				potongan =
+				(jarakTempuh - 5) * tarifKm * 0.10;
+			}
+		}
+			tarifDasar = jarakTempuh * tarifKm;
+			
+			
+		
+			if(cuaca == "Cerah"){
+				biayaCuaca = 0;
+			}
+			
+			else if(cuaca == "Hujan"){
+				biayaCuaca = tarifDasar * 0.10;
+			}
+			
+			else if(cuaca == "Banjir"){
+				biayaCuaca = tarifDasar * 0.20;
+			};
+		
+		
+		const tarifAkhir = tarifDasar - potongan + biayaCuaca;
+		
+		console.log (`=== ORDERAN KE- ${i} ===`);
+		console.log(`Nama Pelanggan : ${nama}`);
+		console.log(`Jarak Tempuh (Km): ${jarakTempuh}Km`);
+		console.log (`Sesi Pemesanan (Pagi/ Siang/ Malam): ${sesiPemesanan}`);
+		console.log(`Cuaca: ${cuaca}`);
+		console.log(`Tarif Dasar: Rp ${tarifDasar}`);
+		console.log(`Potongan: Rp ${potongan}`);
+		console.log(`Biaya Cuaca: Rp ${biayaCuaca}`);
+		console.log(`Total Tarif Akhir: Rp ${tarifAkhir}`);
+		
+		
+		dataOrder.push({
+			namapelanggan: nama,
+			jarak: jarakTempuh,
+			sesi: sesiPemesanan,
+			kondisiCuaca: cuaca,
+			tarifawal: tarifDasar,
+			potonganSesi: potongan,
+			tambahanCuaca: biayaCuaca,
+			tarifTotal: tarifAkhir
+		});
+		
+		
+		
+		totalPotongan += potongan;
+		totalCuaca += biayaCuaca;
+		totalPendapatanAkhir += tarifAkhir;
+	
+	}
+	
+		rataRata = totalPendapatanAkhir / jumlahOrder;
+		
+		
+		console.log (`=== TRANSAKSI ORDERAN ===`);
+		console.log(`Total Jumlah Order : ${jumlahOrder}`);
+		console.log(`Total Potongan: ${totalPotongan}`);
+		console.log(`Total Biaya Cuaca: ${totalCuaca}`);
+		console.log(`Total Pendapatan Akhir Ojol: ${totalPendapatanAkhir}`);
+		console.log(`Rata-rata Pendapatan : ${rataRata}`);
+		
+		console.log (dataOrder);
+		
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<html>
+<head>
+<title>PEMESANAN GOJEK</title>
+</head>
+<body>
+<script>
+	
+	let totalPotongan = 0;
+	let totalPendapatanAkhir = 0;
+	let tarifKm = 5000;
+	let totalCuaca = 0;
+	let rataRata = 0;
+	
+	let dataOrder = [];
+	
+	let jumlahOrder = parseFloat(prompt("Masukkan Jumlah Orderan:"));
+	
+	for (let i = 1; i <= jumlahOrder; i++){
+		
+		let nama = prompt("Masukkan Nama Anda:");
+		let jarakTempuh = parseFloat(prompt("Masukkan Jarak Yang Akan Ditempuh:"));
+		let sesiPemesanan = prompt("Masukkan Sesi Pemesanan (Pagi/ Siang/ Malam):")
+		let cuaca = prompt("Masukkan Kondisi Cuaca (Cerah/ Hujan/ Banjir):");
+		let biayaCuaca = 0;
+		let potongan = 0;
+		let tarifDasar = 0;
+		let bonus = 0;
+		
+		
+		
+		
+		if(sesiPemesanan == "Pagi"){
+			if (jarakTempuh <= 5){
+			
+				tarifDasar = jarakTempuh * tarifKm;
+				potongan = 0;
+				
+			}
+			
+			else if (jarakTempuh > 5 && jarakTempuh <= 10){
+				let limaAwal = 5 * tarifKm;
+				let sisaJarak = (jarakTempuh - 5) * tarifKm * 0.1;
+				
+				tarifDasar = jarakTempuh * tarifKm;
+				potongan = sisaJarak;
+				
+			}
+			
+			else if (jarakTempuh >10){
+				let limaAwal = 5 * tarifKm;
+				let limaKedua = 5 * tarifKm * 0.15;
+				let sisaJarak = (jarakTempuh - 10) * tarifKm * 0.25;
+				
+				tarifDasar = jarakTempuh * tarifKm;
+				potongan = limaKedua + sisaJarak;
+				
+			}
+		}
+		
+		else if(sesiPemesanan == "Malam"){
+			if (jarakTempuh <= 5){
+				tarifDasar = jarakTempuh * tarifKm;
+				potongan = 0;
+			}
+			
+			else if (jarakTempuh > 5 && jarakTempuh <= 10){
+				let limaAwal = 5 * tarifKm;
+				let sisaJarak = (jarakTempuh - 5) * tarifKm * 0.1;
+				
+				tarifDasar = jarakTempuh * tarifKm;
+				potongan = sisaJarak;
+			}
+			
+			else if (jarakTempuh >10){
+				let limaAwal = 5 * tarifKm;
+				let limaKedua = 5 * tarifKm * 0.15;
+				let sisaJarak = (jarakTempuh - 10) * tarifKm * 0.25;
+				
+				tarifDasar = jarakTempuh * tarifKm;
+				potongan = limaKedua + sisaJarak;
+			}
+			
+			potongan += tarifDasar * 0.05;
+			
+		}
+		
+		else if(sesiPemesanan == "Siang"){
+			tarifDasar = jarakTempuh * tarifKm;
+		}
+			
+
+		if(cuaca == "Cerah"){
+			biayaCuaca = 0;
+		}
+			
+		else if(cuaca == "Hujan"){
+			biayaCuaca = tarifDasar * 0.1;
+		}
+			
+		else if(cuaca == "Banjir"){
+			biayaCuaca = tarifDasar * 0.2;
+		};
+		
+		
+		const tarifAkhir = tarifDasar - potongan + biayaCuaca;
+		
+		console.log (`=== ORDERAN KE- ${i} ===`);
+		console.log(`Nama Pelanggan : ${nama}`);
+		console.log(`Jarak Tempuh (Km): ${jarakTempuh}Km`);
+		console.log (`Sesi Pemesanan (Pagi/ Siang/ Malam): ${sesiPemesanan}`);
+		console.log(`Cuaca: ${cuaca}`);
+		console.log(`Tarif Dasar: Rp ${tarifDasar}`);
+		console.log(`Potongan: Rp ${potongan}`);
+		console.log(`Biaya Cuaca: Rp ${biayaCuaca}`);
+		console.log(`Total Tarif Akhir: Rp ${tarifAkhir}`);
+		
+		
+		dataOrder.push({
+			namapelanggan: nama,
+			jarak: jarakTempuh,
+			sesi: sesiPemesanan,
+			kondisiCuaca: cuaca,
+			tarifawal: tarifDasar,
+			potonganSesi: potongan,
+			tambahanCuaca: biayaCuaca,
+			tarifTotal: tarifAkhir
+		});
+		
+		
+		totalPotongan += potongan;
+		totalCuaca += biayaCuaca;
+		totalPendapatanAkhir += tarifAkhir;
+	
+	}
+	
+		rataRata = totalPendapatanAkhir / jumlahOrder;
+		
+		
+		console.log (`=== TRANSAKSI ORDERAN ===`);
+		console.log(`Total Jumlah Order : ${jumlahOrder}`);
+		console.log(`Total Potongan: Rp ${totalPotongan}`);
+		console.log(`Total Biaya Cuaca: Rp ${totalCuaca}`);
+		console.log(`Total Pendapatan Akhir: Rp ${totalPendapatanAkhir}`);
+		console.log(`Rata-rata Pendapatan: Rp ${rataRata}`);
+		
+		console.log (dataOrder);
+		
+</script>
+
+
+
+</body>
+</html>
